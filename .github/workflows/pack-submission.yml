@@ -49,10 +49,13 @@ jobs:
               sys.exit(f"Unknown pack category: {category}")
           with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write(f"PACK_CATEGORY={category}\n")
+          with open("/tmp/pack_category.txt", "w") as f:
+              f.write(category)
           PYEOF
           python3 tools/validate_pack.py /tmp/pack.zip
           name=$(printf '%s' "$BODY" | grep -A2 '### Pack name' | tail -1 | tr -cd 'A-Za-z0-9 _-' | tr ' ' '_' | cut -c1-60)
           test -n "$name" || name=pack
+          PACK_CATEGORY=$(cat /tmp/pack_category.txt)
           mkdir -p "community/$PACK_CATEGORY"
           # Never overwrite an existing pack. A same-name submission gets a
           # unique filename, so nobody can replace or effectively delete
