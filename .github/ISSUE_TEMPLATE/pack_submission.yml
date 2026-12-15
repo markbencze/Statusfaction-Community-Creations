@@ -1,0 +1,30 @@
+name: Submit a theme pack
+description: Upload your Statusfaction pack ZIP — it will be added to the community folder automatically.
+title: "[Pack] "
+labels: ["pack-submission"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [battery, wifi, signal]
+    validations: { required: true }
+  - type: input
+    id: packname
+    attributes:
+      label: Pack name
+      placeholder: e.g. Neon Pill
+    validations: { required: true }
+  - type: textarea
+    id: upload
+    attributes:
+      label: Upload your pack ZIP
+      description: Drag your .zip file into this box. The ZIP must contain theme.json, manifest.json, LICENSE and NOTICE.txt at its root, not inside a folder. By submitting you confirm this is your own work (or you have rights to share it) and you grant permission to redistribute it here. Removal is at the maintainer's discretion; only the maintainer can remove packs.
+    validations: { required: true }
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Rules
+      options:
+        - label: This is my own work, it contains a LICENSE/NOTICE, and I understand only the maintainer can remove it.
+          required: true

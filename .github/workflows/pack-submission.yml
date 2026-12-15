@@ -1,0 +1,100 @@
+name: Add submitted pack
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: community-pack-submissions
+  cancel-in-progress: false
+jobs:
+  add-pack:
+    # Do not rely only on the pack-submission label: GitHub silently skips
+    # form labels that do not already exist in the repo. The form's own
+    # headings are the trigger; the label is just for tidiness.
+    if: >-
+      contains(github.event.issue.body, '### Upload your pack ZIP') &&
+      contains(github.event.issue.body, '### Category')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download attached ZIP and validate
+        env:
+          BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SUBMITTER: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          url=$(printf '%s' "$BODY" | grep -oE 'https://github.com/user-attachments/files/[^ )]+' | head -1 || true)
+          test -n "$url" || { echo "No ZIP attachment found"; exit 1; }
+          curl -fL --max-filesize 2097152 "$url" -o /tmp/pack.zip
+          python3 - <<'PYEOF'
+          import json, os, sys, zipfile
+          path = "/tmp/pack.zip"
+          if os.path.getsize(path) > 2 * 1024 * 1024:
+              sys.exit("Pack ZIP is over the 2 MB limit")
+          z = zipfile.ZipFile(path)
+          names = z.namelist()
+          if len(names) > 50:
+              sys.exit("Pack ZIP has too many files")
+          if sum(i.file_size for i in z.infolist()) > 10 * 1024 * 1024:
+              sys.exit("Pack ZIP expands too large")
+          for required in ("theme.json", "manifest.json", "LICENSE", "NOTICE.txt"):
+              if required not in names:
+                  sys.exit(f"Pack ZIP is missing {required} at its root")
+          theme = json.loads(z.read("theme.json"))
+          category = theme.get("category")
+          if category not in ("battery", "wifi", "signal"):
+              sys.exit(f"Unknown pack category: {category}")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"PACK_CATEGORY={category}\n")
+          PYEOF
+          python3 tools/validate_pack.py /tmp/pack.zip
+          name=$(printf '%s' "$BODY" | grep -A2 '### Pack name' | tail -1 | tr -cd 'A-Za-z0-9 _-' | tr ' ' '_' | cut -c1-60)
+          test -n "$name" || name=pack
+          mkdir -p "community/$PACK_CATEGORY"
+          # Never overwrite an existing pack. A same-name submission gets a
+          # unique filename, so nobody can replace or effectively delete
+          # someone else's pack (or their own) by re-uploading.
+          dest="community/$PACK_CATEGORY/${name}.zip"
+          if [ -e "$dest" ]; then
+            dest="community/$PACK_CATEGORY/${name}_by_${SUBMITTER}_issue${ISSUE_NUMBER}.zip"
+          fi
+          if [ -e "$dest" ]; then
+            echo "Refusing to overwrite $dest"
+            exit 1
+          fi
+          cp /tmp/pack.zip "$dest"
+          echo "PACK_DEST=$dest" >> "$GITHUB_ENV"
+      - name: Commit pack
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SUBMITTER: ${{ github.event.issue.user.login }}
+        run: |
+          set -euo pipefail
+          git config user.name "statusfaction-bot"
+          git config user.email "actions@github.com"
+          git add community/
+          git commit -m "Community pack from @${SUBMITTER} (issue #${ISSUE_NUMBER})"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Thank submitter
+        uses: actions/github-script@v7
+        env:
+          PACK_DEST: ${{ env.PACK_DEST }}
+        with:
+          script: |
+            await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Thanks! Your pack is now at \`${process.env.PACK_DEST}\`. The maintainer will review it and may remove it if it breaks the rules. Only the maintainer can remove packs.`});
+            await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, state: 'closed'});
+      - name: Explain failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'Sorry, that pack could not be added automatically. Check that the ZIP has theme.json, manifest.json, LICENSE and NOTICE.txt at its root (not inside a folder), is under 2 MB, and passes the pack validator, then submit it again.'});

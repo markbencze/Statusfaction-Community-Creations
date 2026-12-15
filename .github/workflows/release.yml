@@ -1,0 +1,49 @@
+name: Validate and release packs
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate every pack
+        run: python3 tools/validate_pack.py packs/*.zip
+
+      - name: Build catalog with checksums
+        run: |
+          python3 - <<'EOF'
+          import glob, hashlib, json, os, zipfile
+          packs = []
+          for f in sorted(glob.glob("packs/*.zip")):
+              with zipfile.ZipFile(f) as z:
+                  theme = json.loads(z.read("theme.json"))
+              data = open(f, "rb").read()
+              packs.append({
+                  "packId": theme["packId"],
+                  "name": theme["name"],
+                  "category": theme["category"],
+                  "file": os.path.basename(f),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "size": len(data),
+                  "license": theme["license"]["spdx"],
+              })
+          catalog = packs  # same list format as the catalog.json in the repo
+          with open("catalog.json", "w") as fh:
+              json.dump(catalog, fh, indent=2)
+          print(f"{len(packs)} packs catalogued")
+          EOF
+
+      - name: Publish release with packs and catalog
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            packs/*.zip
+            catalog.json
+          generate_release_notes: true
