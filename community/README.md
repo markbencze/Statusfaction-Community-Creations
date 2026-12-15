@@ -1,5 +1,10 @@
 # Community packs
 
+> **Looking for the 90 ready-made theme packs?** They are in the
+> [`packs` folder](../packs) — tap a ZIP there to download it, then import
+> it in Statusfaction's Theme Engine. This `community` folder is for packs
+> submitted by users, so it may look empty until people start sharing.
+
 Submit yours: open a "Submit a theme pack" issue, pick a category, drag in
 your ZIP. It appears here automatically, usually within a minute. No pull
 request and no git knowledge needed.
