@@ -1,15 +1,21 @@
 # Community packs
 
-> **Browse with preview pictures:** [90 ready-made packs](../GALLERY.md) ·
-> [community packs](../COMMUNITY_GALLERY.md) — tap a preview to download
-> the ZIP, then import it in Statusfaction's Theme Engine. If a ZIP opens
-> as gibberish text, open the gallery in your browser instead of the
-> GitHub app.
+> ## See previews and download packs
+>
+> **[Tap here for the 90 ready-made packs — preview pictures included](https://github.com/markbencze/Statusfaction-Community-Creations/blob/main/GALLERY.md)**
+>
+> Pick a preview picture, tap it to download the ZIP, then import it in
+> Statusfaction's Theme Engine. No need to download packs blind.
+>
+> Community-made packs are here:
+> [community packs gallery](https://github.com/markbencze/Statusfaction-Community-Creations/blob/main/COMMUNITY_GALLERY.md)
+>
+> If a ZIP opens as gibberish text, open the gallery in your browser
+> instead of the GitHub app. (Direct link to all 90 ZIPs without
+> previews: the [`packs` folder](../packs).)
 
-> **Looking for the 90 ready-made theme packs?** They are in the
-> [`packs` folder](../packs) — tap a ZIP there to download it, then import
-> it in Statusfaction's Theme Engine. This `community` folder is for packs
-> submitted by users, so it may look empty until people start sharing.
+This `community` folder is for packs submitted by users, so it may look
+empty until people start sharing.
 
 Submit yours: open a "Submit a theme pack" issue, pick a category, drag in
 your ZIP. It appears here automatically, usually within a minute. No pull
