@@ -1,5 +1,11 @@
 # Community packs
 
+> **Browse with preview pictures:** [90 ready-made packs](../GALLERY.md) ·
+> [community packs](../COMMUNITY_GALLERY.md) — tap a preview to download
+> the ZIP, then import it in Statusfaction's Theme Engine. If a ZIP opens
+> as gibberish text, open the gallery in your browser instead of the
+> GitHub app.
+
 > **Looking for the 90 ready-made theme packs?** They are in the
 > [`packs` folder](../packs) — tap a ZIP there to download it, then import
 > it in Statusfaction's Theme Engine. This `community` folder is for packs
