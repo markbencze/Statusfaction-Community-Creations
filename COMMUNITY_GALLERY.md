@@ -13,20 +13,21 @@ Previews: batteries shown at about 72%, Wi-Fi at full signal, signal at 4 of 4 b
 | Preview | Pack |
 | --- | --- |
 | <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Test2.zip"><img src="previews/community/battery/Test2.svg" alt="Example Pill preview" width="120"></a> | **[Example Pill](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Test2.zip)** |
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Angular_Segmented.zip"><img src="previews/community/battery/Angular_Segmented.svg" alt="Angular Segmented preview" width="120"></a> | **[Angular Segmented](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Angular_Segmented.zip)** |
 <!-- community-battery -->
 
 ## Wi-Fi
 
 | Preview | Pack |
 | --- | --- |
-_No community wifi packs yet._
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/wifi/Angular_Segmented.zip"><img src="previews/community/wifi/Angular_Segmented.svg" alt="Angular Segmented preview" width="120"></a> | **[Angular Segmented](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/wifi/Angular_Segmented.zip)** |
 <!-- community-wifi -->
 
 ## Signal
 
 | Preview | Pack |
 | --- | --- |
-_No community signal packs yet._
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/signal/Angular_segmented_.zip"><img src="previews/community/signal/Angular_Segmented.svg" alt="Angular Segmented preview" width="120"></a> | **[Angular Segmented](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/signal/Angular_segmented_.zip)** |
 <!-- community-signal -->
 
 ---
