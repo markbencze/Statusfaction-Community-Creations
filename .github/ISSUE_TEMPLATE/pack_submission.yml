@@ -1,8 +1,11 @@
 name: Submit a theme pack
-description: Upload your Statusfaction pack ZIP — it will be added to the community folder automatically. Do not edit the title — leave it exactly as it is, or your submission will cause an error. Just enter your pack name in the Pack name field below.
+description: Upload your Statusfaction pack ZIP — it will be added to the community folder automatically.
 title: "[Pack] "
 labels: ["pack-submission"]
 body:
+  - type: markdown
+    attributes:
+      value: "**Do not edit the title** — leave it exactly as it is, or your submission will cause an error. Just enter your pack name in the Pack name field below."
   - type: dropdown
     id: category
     attributes:
