@@ -70,6 +70,43 @@ jobs:
           fi
           cp /tmp/pack.zip "$dest"
           echo "PACK_DEST=$dest" >> "$GITHUB_ENV"
+          # Record the contributor's display name (the form's "Your name"
+          # field) against the pack's path in community/contributors.json.
+          # The gallery generator below reads that file to print
+          # "Submitted by <name>" under the pack in COMMUNITY_GALLERY.md.
+          # Only the maintainer can edit the file afterwards.
+          PACK_DEST="$dest" python3 - <<'PYEOF'
+          import json, os, re
+          body = os.environ.get("BODY", "")
+          dest = os.environ["PACK_DEST"]
+          contributor = ""
+          m = re.search(r"### Your name\s*\n\s*\n?([^\n#]+)", body)
+          if m:
+              raw = m.group(1).strip()
+              # Keep letters, numbers, spaces and a few safe marks only.
+              raw = re.sub(r"[^A-Za-z0-9 .'_+-]", "", raw)
+              contributor = re.sub(r"\s+", " ", raw).strip()[:60]
+          if contributor:
+              path = "community/contributors.json"
+              data = {}
+              if os.path.exists(path):
+                  try:
+                      with open(path) as f:
+                          data = json.load(f)
+                  except Exception:
+                      data = {}
+              data[dest] = contributor
+              with open(path, "w") as f:
+                  json.dump(data, f, indent=1, sort_keys=True)
+                  f.write("\n")
+              print(f"Contributor recorded: {dest} -> {contributor}")
+          else:
+              print("No contributor name found; contributors.json untouched")
+          PYEOF
+          # Generate a preview picture and add the pack to the community
+          # gallery. A preview failure must not reject an otherwise valid
+          # pack, so warn instead of failing the submission.
+          python3 tools/update_community_gallery.py "$dest" "$dest" || echo "Warning: preview generation failed for $dest"
       - name: Commit pack
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -78,7 +115,7 @@ jobs:
           set -euo pipefail
           git config user.name "statusfaction-bot"
           git config user.email "actions@github.com"
-          git add community/
+          git add community/ previews/community/ COMMUNITY_GALLERY.md
           git commit -m "Community pack from @${SUBMITTER} (issue #${ISSUE_NUMBER})"
           git pull --rebase origin main
           git push origin HEAD:main
@@ -90,7 +127,7 @@ jobs:
           script: |
             await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `Thanks! Your pack is now at \`${process.env.PACK_DEST}\`. The maintainer will review it and may remove it if it breaks the rules. Only the maintainer can remove packs.`});
+              body: `Thanks! Your pack is now at \`${process.env.PACK_DEST}\` and listed with a preview in COMMUNITY_GALLERY.md. The maintainer will review it and may remove it if it breaks the rules. Only the maintainer can remove packs.`});
             await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number, state: 'closed'});
       - name: Explain failure

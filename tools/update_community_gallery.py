@@ -108,7 +108,20 @@ def main():
     preview_path.write_text(preview_svg(theme))
     dl = "https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/" + quote(dest)
     safe = html.escape(name)
-    row = f'| <a href="{dl}"><img src="{preview_rel}" alt="{safe} preview" width="120"></a> | **[{safe}]({dl})** |'
+    # Contributor by-line: the submission workflow records the form's
+    # "Your name" answer in community/contributors.json, keyed by the
+    # pack's repo path. Show it under the pack name when present; packs
+    # without a recorded name simply show no by-line.
+    contributor = ""
+    contributors_path = Path("community/contributors.json")
+    if contributors_path.exists():
+        try:
+            contributor = str(json.loads(contributors_path.read_text()).get(dest) or "")
+        except Exception:
+            contributor = ""
+    contributor = re.sub(r"\s+", " ", contributor.replace("|", " ")).strip()[:60]
+    byline = f"<br>Submitted by {html.escape(contributor)}" if contributor else ""
+    row = f'| <a href="{dl}"><img src="{preview_rel}" alt="{safe} preview" width="120"></a> | **[{safe}]({dl})**{byline} |'
     gallery = Path("COMMUNITY_GALLERY.md")
     text = gallery.read_text() if gallery.exists() else ""
     marker = f"<!-- community-{category} -->"
