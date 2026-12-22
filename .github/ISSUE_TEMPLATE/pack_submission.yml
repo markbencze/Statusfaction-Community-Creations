@@ -5,7 +5,7 @@ labels: ["pack-submission"]
 body:
   - type: markdown
     attributes:
-      value: "**Do not edit the title** — leave it exactly as it is, or your submission will cause an error. Just enter your pack name in the Pack name field below."
+      value: "**Do not edit the title** — leave it exactly as it is, or your submission will cause an error. Just enter your pack name in the Pack name field below. You must be signed in to GitHub to upload a pack."
   - type: dropdown
     id: category
     attributes:
