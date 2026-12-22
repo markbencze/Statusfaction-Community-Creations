@@ -15,6 +15,13 @@ body:
       label: Pack name
       placeholder: e.g. Neon Pill
     validations: { required: true }
+  - type: input
+    id: contributor
+    attributes:
+      label: Your name
+      description: Shown with your pack in the community list as Submitted by your name. The maintainer can edit or remove names that break the rules.
+      placeholder: e.g. Joe Smith
+    validations: { required: true }
   - type: textarea
     id: upload
     attributes:
