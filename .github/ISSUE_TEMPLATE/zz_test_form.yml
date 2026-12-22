@@ -1,0 +1,11 @@
+name: ZZ Test Form
+description: Temporary test form to check rendering
+title: "[Test] "
+body:
+  - type: input
+    id: testfield
+    attributes:
+      label: Test field
+      placeholder: type anything
+    validations:
+      required: false
