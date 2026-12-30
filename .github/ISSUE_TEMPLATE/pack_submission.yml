@@ -5,6 +5,9 @@ labels: ["pack-submission"]
 body:
   - type: markdown
     attributes:
+      value: "[![Made with Vectorfy](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/vectorfy/vectorfy-sample-packs-banner.png)](https://vectorfy.ca)\n\nClick the image above to find out more."
+  - type: markdown
+    attributes:
       value: "**Do not edit the title** — leave it exactly as it is, or your submission will cause an error. Just enter your pack name in the Pack name field below. You must be signed in to GitHub to upload a pack.\n\nWant to make your own pack from PNG artwork? Try **Vectorfy**: https://vectorfy.ca"
   - type: dropdown
     id: category

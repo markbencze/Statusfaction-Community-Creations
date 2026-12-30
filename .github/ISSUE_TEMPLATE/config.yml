@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Made with Vectorfy - make your own pack from PNG artwork
+    url: https://vectorfy.ca
+    about: Click to find out more about the app that made the sample packs.
