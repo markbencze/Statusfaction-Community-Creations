@@ -2,6 +2,8 @@
 
 [![Made with Vectorfy](community/vectorfy/vectorfy-sample-packs-banner.png)](https://vectorfy.ca)
 
+*Click the image above to find out more.*
+
 Packs submitted by Statusfaction users. Tap a preview picture or a pack name to download that pack ZIP, then import it in Statusfaction's Theme Engine.
 
 > Tip: if a ZIP opens as gibberish text, you are probably in the GitHub app — open this page in your browser (for example Chrome) instead, then tap the preview to download.
