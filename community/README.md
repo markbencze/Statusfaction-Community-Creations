@@ -1,5 +1,21 @@
 # Download theme packs — previews included
 
+## Featured: Made with Vectorfy
+
+![Made with Vectorfy](vectorfy/vectorfy-sample-packs-banner.png)
+
+The three sample packs below were traced from hand-made PNG artwork with **Vectorfy** — the PNG-to-SVG tracer that exports straight into Statusfaction theme packs. AI guesses. Vectorfy traces.
+
+| Preview | Pack |
+| --- | --- |
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/wifi/Vectorfy_WiFi.zip"><img src="../previews/Vectorfy_WiFi.svg" alt="Vectorfy WiFi preview" width="120"></a> | **[Vectorfy WiFi](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/wifi/Vectorfy_WiFi.zip)** |
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/signal/Vectorfy_Signal.zip"><img src="../previews/Vectorfy_Signal.svg" alt="Vectorfy Signal preview" width="120"></a> | **[Vectorfy Signal](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/signal/Vectorfy_Signal.zip)** |
+| <a href="https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Vectorfy_Battery.zip"><img src="../previews/Vectorfy_Battery.svg" alt="Vectorfy Battery preview" width="120"></a> | **[Vectorfy Battery](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Vectorfy_Battery.zip)** |
+
+Watch the promo: [Vectorfy-Promo-v10-wide.mp4](vectorfy/Vectorfy-Promo-v10-wide.mp4) · Get Vectorfy: [vectorfy.ca](https://vectorfy.ca) · [Google Play](https://play.google.com/store/apps/details?id=com.markbencze.vectorfy)
+
+---
+
 Tap a preview picture or a pack name to download that pack ZIP, then import it in Statusfaction's Theme Engine. No need to download packs blind.
 
 > Tip: if a ZIP opens as gibberish text, you are probably in the GitHub app — open this page in your browser (for example Chrome) instead, then tap the preview to download.

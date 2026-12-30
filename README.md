@@ -1,5 +1,17 @@
 # Statusfaction Iconify Packs
 
+## Featured: Made with Vectorfy
+
+![Made with Vectorfy](community/vectorfy/vectorfy-sample-packs-banner.png)
+
+The three sample packs below were traced from hand-made PNG artwork with **Vectorfy** — the PNG-to-SVG tracer that exports straight into Statusfaction theme packs. AI guesses. Vectorfy traces.
+
+- [Vectorfy WiFi](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/wifi/Vectorfy_WiFi.zip) · [Vectorfy Signal](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/signal/Vectorfy_Signal.zip) · [Vectorfy Battery](https://raw.githubusercontent.com/markbencze/Statusfaction-Community-Creations/main/community/battery/Vectorfy_Battery.zip)
+- Watch the promo: [Vectorfy-Promo-v10-wide.mp4](community/vectorfy/Vectorfy-Promo-v10-wide.mp4)
+- Get Vectorfy: [vectorfy.ca](https://vectorfy.ca) · [Google Play](https://play.google.com/store/apps/details?id=com.markbencze.vectorfy)
+
+---
+
 Data-driven battery, Wi-Fi, and cellular signal theme packs for
 Statusfaction, converted from [Iconify](https://github.com/Mahmud0808/Iconify)
 v8.0.0. Each pack is a ZIP containing `theme.json` (the design data),
