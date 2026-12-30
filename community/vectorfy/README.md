@@ -1,0 +1,7 @@
+## Featured: Made with Vectorfy
+
+![Made with Vectorfy](vectorfy-sample-packs-banner.png)
+
+The free sample packs in this repo were traced from hand-made PNG artwork with **Vectorfy** — the PNG-to-SVG tracer that exports straight into Statusfaction theme packs. AI guesses. Vectorfy traces.
+
+[Download the sample packs](..) · Watch the promo: [Vectorfy-Promo-v10-wide.mp4](Vectorfy-Promo-v10-wide.mp4) · Get Vectorfy: [vectorfy.ca](https://vectorfy.ca) · [Google Play](https://play.google.com/store/apps/details?id=com.markbencze.vectorfy)
