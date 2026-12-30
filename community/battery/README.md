@@ -1,6 +1,6 @@
 ## Featured: Made with Vectorfy
 
-![Made with Vectorfy](../vectorfy/vectorfy-sample-packs-banner.png)
+[![Made with Vectorfy](../vectorfy/vectorfy-sample-packs-banner.png)](https://vectorfy.ca)
 
 This sample pack was traced from hand-made PNG artwork with **Vectorfy** — the PNG-to-SVG tracer that exports straight into Statusfaction theme packs. AI guesses. Vectorfy traces.
 
